@@ -1,0 +1,121 @@
+/* Lantern Bay Grand Prix page shell: the canvas is the game; this file
+   only centres it, frames it like a sunset postcard, and styles the
+   start button and control hint that sit over it. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 30% -10%, #7a3b78 0%, transparent 60%),
+    radial-gradient(1000px 520px at 85% 110%, #175d7a 0%, transparent 55%),
+    linear-gradient(180deg, #1d1a2e 0%, #2b2a63 55%, #1a2f4a 100%);
+  font-family: "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #fff6e3;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw, calc((100dvh - 64px) * 16 / 9));
+  margin: 0 auto;
+  padding: 14px 10px 8px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 215, 106, 0.45);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 6px rgba(29, 26, 46, 0.65),
+    0 0 90px rgba(226, 96, 63, 0.28);
+  background: #2b2a63;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#start-btn {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  transform: translate(-50%, -50%);
+  padding: 16px 46px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
+  color: #1d1a2e;
+  background: linear-gradient(180deg, #ffd76a 0%, #ffb347 55%, #f28c28 100%);
+  border: 3px solid #fff6e3;
+  border-radius: 999px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  animation: start-pulse 1.6s ease-in-out infinite;
+}
+
+#start-btn:hover,
+#start-btn:focus-visible {
+  filter: brightness(1.07);
+  transform: translate(-50%, -50%) scale(1.05);
+  outline: none;
+}
+
+#start-btn:active {
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+#start-btn.results {
+  top: 88.5%;
+  font-size: 20px;
+  padding: 12px 36px;
+}
+
+#start-btn.hidden {
+  display: none;
+}
+
+@keyframes start-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(255, 215, 106, 0.55); }
+  50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(255, 215, 106, 0); }
+}
+
+#controls-hint {
+  margin: 10px 4px 4px;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 246, 227, 0.82);
+}
+
+#controls-hint strong {
+  color: #ffd76a;
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  #stage {
+    padding: 6px 4px 4px;
+  }
+
+  #start-btn {
+    font-size: 18px;
+    padding: 12px 30px;
+  }
+
+  #controls-hint {
+    font-size: 12.5px;
+  }
+}
